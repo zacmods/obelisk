@@ -1,0 +1,7 @@
+{
+  "block.laser_obelisk.laser_obelisk": "Laser Obelisk",
+  "death.attack.laser_obelisk.laser": "%1$s was vaporized by a Laser Obelisk",
+  "subtitles.laser_obelisk.block.obelisk.charge": "Obelisk charges",
+  "subtitles.laser_obelisk.block.obelisk.fire": "Obelisk fires",
+  "subtitles.laser_obelisk.block.obelisk.sizzle": "Target sizzles"
+}
