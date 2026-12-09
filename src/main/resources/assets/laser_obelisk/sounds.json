@@ -1,0 +1,26 @@
+{
+  "block.obelisk.charge": {
+    "subtitle": "subtitles.laser_obelisk.block.obelisk.charge",
+    "sounds": [
+      { "name": "minecraft:mob/warden/sonic_charge1", "pitch": 1.6, "volume": 0.7 },
+      { "name": "minecraft:mob/warden/sonic_charge2", "pitch": 1.6, "volume": 0.7 },
+      { "name": "minecraft:mob/warden/sonic_charge3", "pitch": 1.6, "volume": 0.7 },
+      { "name": "minecraft:mob/warden/sonic_charge4", "pitch": 1.6, "volume": 0.7 }
+    ]
+  },
+  "block.obelisk.fire": {
+    "subtitle": "subtitles.laser_obelisk.block.obelisk.fire",
+    "sounds": [
+      { "name": "minecraft:mob/warden/sonic_boom1", "pitch": 1.9, "volume": 0.8 },
+      { "name": "minecraft:mob/warden/sonic_boom2", "pitch": 1.9, "volume": 0.8 },
+      { "name": "minecraft:mob/warden/sonic_boom3", "pitch": 1.9, "volume": 0.8 },
+      { "name": "minecraft:mob/warden/sonic_boom4", "pitch": 1.9, "volume": 0.8 }
+    ]
+  },
+  "block.obelisk.sizzle": {
+    "subtitle": "subtitles.laser_obelisk.block.obelisk.sizzle",
+    "sounds": [
+      { "name": "minecraft:random/fizz", "pitch": 0.8 }
+    ]
+  }
+}

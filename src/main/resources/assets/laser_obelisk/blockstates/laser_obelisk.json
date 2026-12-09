@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "laser_obelisk:block/laser_obelisk_lower"
+    },
+    "half=upper,lit=false": {
+      "model": "laser_obelisk:block/laser_obelisk_upper"
+    },
+    "half=upper,lit=true": {
+      "model": "laser_obelisk:block/laser_obelisk_upper_lit"
+    }
+  }
+}

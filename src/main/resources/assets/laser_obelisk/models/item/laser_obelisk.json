@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "laser_obelisk:item/laser_obelisk"
+  }
+}
