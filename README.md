@@ -1,4 +1,4 @@
-# Laser Obelisk (Fabric, Minecraft 26.3)
+# Laser Obelisk (Fabric, Minecraft 26.4)
 
 By **ZacMods**
 
@@ -51,7 +51,7 @@ The mod has to be compiled once to produce the `.jar` file that Modrinth and the
 
 1. Create a new repository on GitHub and upload everything in this folder, including the hidden `.github` folder.
 2. Open the repository's **Actions** tab. The "build" workflow runs automatically. If it doesn't, click **Run workflow**.
-3. When it finishes (green check), open the run and download the **laser-obelisk-jar** artifact. Inside is `laser-obelisk-1.0.0+26.3.jar`.
+3. When it finishes (green check), open the run and download the **laser-obelisk-jar** artifact. Inside is `laser-obelisk-1.0.0+26.4.jar`.
 
 ### Option B: build on your computer
 
@@ -65,12 +65,12 @@ To try it in a test copy of the game straight from the project, run `gradlew run
 
 ## Playing with it
 
-In the Modrinth App, make a **Fabric** profile for **26.3**, add **Fabric API** from Modrinth, then drag the jar into the profile's Mods list.
+In the Modrinth App, make a **Fabric** profile for **26.4**, add **Fabric API** from Modrinth, then drag the jar into the profile's Mods list.
 
 ## Publishing on Modrinth
 
 1. On modrinth.com: **Create a project** → type **Mod**. Upload `icon.png` from `src/main/resources/assets/laser_obelisk/`.
-2. **Versions → Create version**: upload the jar. Set loader to **Fabric** and game version to **26.3**. Add **Fabric API** as a *required* dependency.
+2. **Versions → Create version**: upload the jar. Set loader to **Fabric** and game version to **26.4**. Add **Fabric API** as a *required* dependency.
 3. Set environment to **Client and server**. It must be installed on servers; players joining a server also need it for the model and textures.
 4. Fill in the description (you can reuse the top of this README), pick a license (this project ships with MIT), and submit for review.
 
@@ -87,6 +87,19 @@ src/main/resources/
   assets/laser_obelisk/     models, textures, sounds, English text
   data/laser_obelisk/       recipe, loot table, damage type
 ```
+
+## Minecraft versions
+
+Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for.
+
+| Minecraft | Branch | Jar name ends in |
+|---|---|---|
+| 26.4 | `main` | `+26.4.jar` |
+| 26.3 | `26.3` | `+26.3.jar` |
+
+To build the 26.3 version, run the build on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
+
+When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge/Modrinth.
 
 ---
 

@@ -9,7 +9,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -33,7 +33,7 @@ public final class ModBlocks {
 					.mapColor(MapColor.COLOR_BLACK)
 					.strength(8.0f, 1200.0f) // Blast resistance like obsidian, so creepers can't knock it over.
 					.requiresCorrectToolForDrops()
-					.sound(SoundType.NETHERITE_BLOCK)
+					.sound(BlockSoundSets.NETHERITE_BLOCK)
 					.noOcclusion()
 					.pushReaction(PushReaction.IMMOVEABLE)
 					.lightLevel(ModBlocks::lightLevel))
