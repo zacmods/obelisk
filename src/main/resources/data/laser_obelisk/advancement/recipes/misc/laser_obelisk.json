@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "laser_obelisk:laser_obelisk"
+        "recipe": "laser_obelisk:laser_obelisk"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
