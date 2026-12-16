@@ -1,4 +1,4 @@
-# Laser Obelisk (Fabric, Minecraft 26.3)
+# Laser Obelisk (Fabric, Minecraft 26.2)
 
 By **ZacMods**
 
@@ -51,7 +51,7 @@ The mod has to be compiled once to produce the `.jar` file that Modrinth and the
 
 1. Create a new repository on GitHub and upload everything in this folder, including the hidden `.github` folder.
 2. Open the repository's **Actions** tab. The "build" workflow runs automatically. If it doesn't, click **Run workflow**.
-3. When it finishes (green check), open the run and download the **laser-obelisk-jar** artifact. Inside is `laser-obelisk-1.0.0+26.3.jar`.
+3. When it finishes (green check), open the run and download the **laser-obelisk-jar** artifact. Inside is `laser-obelisk-1.0.0+26.2.jar`.
 
 ### Option B: build on your computer
 
