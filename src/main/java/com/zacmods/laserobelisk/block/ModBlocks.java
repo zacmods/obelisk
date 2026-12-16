@@ -35,7 +35,7 @@ public final class ModBlocks {
 					.requiresCorrectToolForDrops()
 					.sound(SoundType.NETHERITE_BLOCK)
 					.noOcclusion()
-					.pushReaction(PushReaction.IMMOVEABLE)
+					.pushReaction(PushReaction.BLOCK)
 					.lightLevel(ModBlocks::lightLevel))
 	);
 

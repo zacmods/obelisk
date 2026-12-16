@@ -1,5 +1,7 @@
 package com.zacmods.laserobelisk.block;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -50,6 +52,14 @@ public class ObeliskBlock extends BaseEntityBlock {
 			Block.box(5, 8, 5, 11, 12, 11),        // neck
 			Block.box(6, 12, 6, 10, 15, 10)        // crystal housing
 	);
+
+	// Before 26.3 every block declares a codec.
+	public static final MapCodec<ObeliskBlock> CODEC = simpleCodec(ObeliskBlock::new);
+
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec() {
+		return CODEC;
+	}
 
 	public ObeliskBlock(Properties properties) {
 		super(properties);
