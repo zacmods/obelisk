@@ -45,7 +45,7 @@ Mobs the obelisk kills drop their normal loot but no XP. Like vanilla, rare "kil
 
 ## Building the .jar
 
-The mod has to be compiled once to produce the `.jar` file that Modrinth and the Modrinth App use. There are two ways.
+The mod has to be compiled once to produce the `.jar` file. There are two ways.
 
 ### Option A: let GitHub build it (no software to install)
 
@@ -65,14 +65,14 @@ To try it in a test copy of the game straight from the project, run `gradlew run
 
 ## Playing with it
 
-In the Modrinth App, make a **Fabric** profile for **26.4**, add **Fabric API** from Modrinth, then drag the jar into the profile's Mods list.
+In the CurseForge app, make a **Fabric** profile for **26.4** and add **Fabric API**. Then put the jar in the profile's `mods` folder.
 
-## Publishing on Modrinth
+## Publishing on CurseForge
 
-1. On modrinth.com: **Create a project** → type **Mod**. Upload `icon.png` from `src/main/resources/assets/laser_obelisk/`.
-2. **Versions → Create version**: upload the jar. Set loader to **Fabric** and game version to **26.4**. Add **Fabric API** as a *required* dependency.
-3. Set environment to **Client and server**. It must be installed on servers; players joining a server also need it for the model and textures.
-4. Fill in the description (you can reuse the top of this README), pick a license (this project ships with MIT), and submit for review.
+1. Use `icon.png` from `src/main/resources/assets/laser_obelisk/` as the project logo.
+2. Upload the jar as a new file. Set the mod loader to **Fabric** and the game version to **26.4**. Add **Fabric API** as a *required* dependency.
+3. Say that the mod is needed on both the **client and server**. Players joining a server also need it for the model and textures.
+4. Fill in the description (you can reuse the top of this README) and set the license to MIT, which this project ships with.
 
 ## Project layout
 
@@ -101,7 +101,7 @@ Each jar works with one Minecraft version (and that version's hotfixes, like 26.
 
 To build an older version, run the build on its branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
 
-When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge/Modrinth.
+When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.
 
 ---
 
