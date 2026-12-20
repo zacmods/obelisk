@@ -13,7 +13,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.zacmods.laserobelisk.LaserObelisk"
+			"com.zacmods.laserobelisk.fabric.LaserObeliskFabric"
 		]
 	},
 	"depends": {
