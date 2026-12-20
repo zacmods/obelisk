@@ -68,12 +68,12 @@ To try it in a test copy of the game straight from the project, run `gradlew :fa
 In the CurseForge app, make a profile for **26.1** and put the matching jar in its `mods` folder:
 
 - **Fabric:** use `laser-obelisk-1.0.0+26.1.jar` and add **Fabric API**.
-- **NeoForge:** use `laser-obelisk-neoforge-1.0.0+26.1.jar`. It needs NeoForge 26.1.2.130 or newer and no other mods.
+- **NeoForge:** use `laser-obelisk-neoforge-1.0.0+26.1.jar`. It needs Minecraft 26.1.2 with NeoForge 26.1.2.130 or newer, and no other mods.
 
 ## Publishing on CurseForge
 
 1. Use `icon.png` from `common/src/main/resources/assets/laser_obelisk/` as the project logo.
-2. Upload each jar as its own file with the game version **26.1**. Set the mod loader to **Fabric** for one, with **Fabric API** as a *required* dependency, and to **NeoForge** for the other, with no dependencies.
+2. Upload each jar as its own file with the game version **26.1**. Set the mod loader to **Fabric** for one, with **Fabric API** as a *required* dependency, and to **NeoForge** for the other, with no dependencies and only the game version **26.1.2**.
 3. Say that the mod is needed on both the **client and server**. Players joining a server also need it for the model and textures.
 4. Fill in the description (you can reuse the top of this README) and set the license to MIT, which this project ships with.
 
