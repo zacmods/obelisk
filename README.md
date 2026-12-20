@@ -1,4 +1,4 @@
-# Laser Obelisk (Fabric, Minecraft 26.2)
+# Laser Obelisk (Fabric and NeoForge, Minecraft 26.2)
 
 By **ZacMods**
 
@@ -51,7 +51,7 @@ The mod has to be compiled once to produce the `.jar` file. There are two ways.
 
 1. Create a new repository on GitHub and upload everything in this folder, including the hidden `.github` folder.
 2. Open the repository's **Actions** tab. The "build" workflow runs automatically. If it doesn't, click **Run workflow**.
-3. When it finishes (green check), open the run and download the **laser-obelisk-jar** artifact. Inside is `laser-obelisk-1.0.0+26.2.jar`.
+3. When it finishes (green check), open the run and download the **laser-obelisk-jar** (Fabric) or **laser-obelisk-neoforge-jar** artifact. The mod jar is inside.
 
 ### Option B: build on your computer
 
@@ -59,33 +59,39 @@ The mod has to be compiled once to produce the `.jar` file. There are two ways.
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - macOS/Linux: `./gradlew build`
-3. The jar appears in `build/libs/`. Use the one *without* `-sources` in its name.
+3. The Fabric jar appears in `fabric/build/libs/` and the NeoForge jar in `neoforge/build/libs/`. Use the ones *without* `-sources` in their names.
 
-To try it in a test copy of the game straight from the project, run `gradlew runClient` (or `./gradlew runClient`).
+To try it in a test copy of the game straight from the project, run `gradlew :fabric:runClient` or `gradlew :neoforge:runClient` (with `./gradlew` on macOS/Linux).
 
 ## Playing with it
 
-In the CurseForge app, make a **Fabric** profile for **26.2** and add **Fabric API**. Then put the jar in the profile's `mods` folder.
+In the CurseForge app, make a profile for **26.2** and put the matching jar in its `mods` folder:
+
+- **Fabric:** use `laser-obelisk-1.0.0+26.2.jar` and add **Fabric API**.
+- **NeoForge:** use `laser-obelisk-neoforge-1.0.0+26.2.jar`. It needs NeoForge 26.2.0.95 or newer and no other mods.
 
 ## Publishing on CurseForge
 
-1. Use `icon.png` from `src/main/resources/assets/laser_obelisk/` as the project logo.
-2. Upload the jar as a new file. Set the mod loader to **Fabric** and the game version to **26.2**. Add **Fabric API** as a *required* dependency.
+1. Use `icon.png` from `common/src/main/resources/assets/laser_obelisk/` as the project logo.
+2. Upload each jar as its own file with the game version **26.2**. Set the mod loader to **Fabric** for one, with **Fabric API** as a *required* dependency, and to **NeoForge** for the other, with no dependencies.
 3. Say that the mod is needed on both the **client and server**. Players joining a server also need it for the model and textures.
 4. Fill in the description (you can reuse the top of this README) and set the license to MIT, which this project ships with.
 
 ## Project layout
 
 ```
-src/main/java/com/zacmods/laserobelisk/
-  LaserObelisk.java          mod entrypoint
-  ObeliskConfig.java           config file
+common/src/main/java/com/zacmods/laserobelisk/   shared by both mod loaders
+  LaserObelisk.java             setup, called by each loader's entrypoint
+  Registrar.java                what each loader provides to register things
+  ObeliskConfig.java            config file
   ModSounds.java, ModDamageTypes.java
   block/ObeliskBlock.java       two-block-tall block, placement and breaking
   block/ObeliskBlockEntity.java targeting, charge-up, laser, damage
-src/main/resources/
-  assets/laser_obelisk/     models, textures, sounds, English text
-  data/laser_obelisk/       recipe, loot table, damage type
+common/src/main/resources/
+  assets/laser_obelisk/         models, textures, sounds, English text
+  data/laser_obelisk/           recipe, loot table, damage type
+fabric/                         Fabric entrypoint, fabric.mod.json and build
+neoforge/                       NeoForge entrypoint, neoforge.mods.toml and build
 ```
 
 ---
