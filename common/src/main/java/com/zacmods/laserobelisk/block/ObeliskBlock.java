@@ -140,6 +140,6 @@ public class ObeliskBlock extends BaseEntityBlock {
 			return null; // All targeting and damage happen on the server.
 		}
 
-		return createTickerHelper(type, ModBlockEntities.OBELISK, ObeliskBlockEntity::serverTick);
+		return createTickerHelper(type, ModBlockEntities.OBELISK.get(), ObeliskBlockEntity::serverTick);
 	}
 }
