@@ -2,12 +2,21 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
+version = rootProject.version
+group = rootProject.group
+
 base {
 	archivesName = 'laser-obelisk'
 }
 
 repositories {
 	// Loom adds the Minecraft and Fabric repositories automatically.
+}
+
+// The shared code and assets are compiled straight into this jar.
+sourceSets.main {
+	java.srcDir rootProject.file('common/src/main/java')
+	resources.srcDir rootProject.file('common/src/main/resources')
 }
 
 loom {
@@ -46,10 +55,10 @@ java {
 }
 
 jar {
-	def projectName = project.name
+	def projectName = rootProject.name
 	inputs.property "projectName", projectName
 
-	from("LICENSE") {
+	from(rootProject.file('LICENSE')) {
 		rename { "${it}_$projectName" }
 	}
 }

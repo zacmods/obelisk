@@ -47,7 +47,7 @@ public class ObeliskBlockEntity extends BlockEntity {
 	private final int scanOffset;
 
 	public ObeliskBlockEntity(BlockPos pos, BlockState state) {
-		super(ModBlockEntities.OBELISK, pos, state);
+		super(ModBlockEntities.OBELISK.get(), pos, state);
 		// Spread scans across ticks so many obelisks don't all search on the same tick.
 		this.scanOffset = Math.floorMod(pos.hashCode(), 20);
 	}
@@ -94,7 +94,7 @@ public class ObeliskBlockEntity extends BlockEntity {
 			target = found;
 			chargeTicksLeft = config.chargeTicks;
 			setCrystalLit(level, pos, true);
-			level.playSound(null, pos.above(), ModSounds.OBELISK_CHARGE, SoundSource.BLOCKS, 1.0f, 1.0f);
+			level.playSound(null, pos.above(), ModSounds.OBELISK_CHARGE.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
 		}
 	}
 
@@ -182,8 +182,8 @@ public class ObeliskBlockEntity extends BlockEntity {
 		Vec3 hitPoint = aimPoint(victim);
 		drawBeam(level, beamStart(hitPoint), hitPoint);
 
-		level.playSound(null, pos.above(), ModSounds.OBELISK_FIRE, SoundSource.BLOCKS, 1.2f, 1.0f);
-		level.playSound(null, hitPoint.x, hitPoint.y, hitPoint.z, ModSounds.OBELISK_SIZZLE, SoundSource.HOSTILE, 1.0f, 1.0f);
+		level.playSound(null, pos.above(), ModSounds.OBELISK_FIRE.get(), SoundSource.BLOCKS, 1.2f, 1.0f);
+		level.playSound(null, hitPoint.x, hitPoint.y, hitPoint.z, ModSounds.OBELISK_SIZZLE.get(), SoundSource.HOSTILE, 1.0f, 1.0f);
 
 		level.sendParticles(ParticleTypes.LAVA, hitPoint.x, hitPoint.y, hitPoint.z, 4, 0.2, 0.2, 0.2, 0.0);
 		level.sendParticles(ParticleTypes.LARGE_SMOKE, hitPoint.x, hitPoint.y, hitPoint.z, 8, 0.25, 0.3, 0.25, 0.02);

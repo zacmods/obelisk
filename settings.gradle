@@ -10,3 +10,7 @@ pluginManagement {
 }
 
 rootProject.name = 'laser-obelisk'
+
+// common/ holds the shared code; it is not a project of its own.
+include 'fabric'
+include 'neoforge'

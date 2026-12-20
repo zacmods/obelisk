@@ -12,8 +12,6 @@ import java.util.List;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import net.fabricmc.loader.api.FabricLoader;
-
 /**
  * Settings stored in {@code config/laser_obelisk.json}. The file is created with
  * defaults on first launch; edit it and restart the game (or server) to apply changes.
@@ -53,8 +51,8 @@ public final class ObeliskConfig {
 		return instance;
 	}
 
-	static void load() {
-		Path path = FabricLoader.getInstance().getConfigDir().resolve(LaserObelisk.MOD_ID + ".json");
+	static void load(Path configDir) {
+		Path path = configDir.resolve(LaserObelisk.MOD_ID + ".json");
 
 		if (Files.exists(path)) {
 			try (Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
