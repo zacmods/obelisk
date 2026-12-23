@@ -111,8 +111,8 @@ public class ObeliskBlock extends BaseEntityBlock {
 
 	@Override
 	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-		// In creative, breaking the top half would otherwise make the bottom half drop an item.
-		if (!level.isClientSide() && player.isCreative() && state.getValue(HALF) == DoubleBlockHalf.UPPER) {
+		// Breaking the top half in creative or without the right tool would otherwise make the bottom half drop an item.
+		if (!level.isClientSide() && (player.isCreative() || !player.hasCorrectToolForDrops(state)) && state.getValue(HALF) == DoubleBlockHalf.UPPER) {
 			BlockPos below = pos.below();
 			BlockState belowState = level.getBlockState(below);
 
