@@ -1,4 +1,4 @@
-# Laser Obelisk (Fabric and NeoForge, Minecraft 26.1)
+# Laser Obelisk (Fabric, NeoForge and Forge, Minecraft 26.1)
 
 By **ZacMods**
 
@@ -51,7 +51,7 @@ The mod has to be compiled once to produce the `.jar` file. There are two ways.
 
 1. Create a new repository on GitHub and upload everything in this folder, including the hidden `.github` folder.
 2. Open the repository's **Actions** tab. The "build" workflow runs automatically. If it doesn't, click **Run workflow**.
-3. When it finishes (green check), open the run and download the **laser-obelisk-jar** (Fabric) or **laser-obelisk-neoforge-jar** artifact. The mod jar is inside.
+3. When it finishes (green check), open the run and download the **laser-obelisk-jar** (Fabric), **laser-obelisk-neoforge-jar** or **laser-obelisk-forge-jar** artifact. The mod jar is inside.
 
 ### Option B: build on your computer
 
@@ -59,9 +59,9 @@ The mod has to be compiled once to produce the `.jar` file. There are two ways.
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - macOS/Linux: `./gradlew build`
-3. The Fabric jar appears in `fabric/build/libs/` and the NeoForge jar in `neoforge/build/libs/`. Use the ones *without* `-sources` in their names.
+3. The Fabric jar appears in `fabric/build/libs/`, the NeoForge jar in `neoforge/build/libs/` and the Forge jar in `forge/build/libs/`. Use the ones *without* `-sources` in their names.
 
-To try it in a test copy of the game straight from the project, run `gradlew :fabric:runClient` or `gradlew :neoforge:runClient` (with `./gradlew` on macOS/Linux).
+To try it in a test copy of the game straight from the project, run `gradlew :fabric:runClient`, `gradlew :neoforge:runClient` or `gradlew :forge:runClient` (with `./gradlew` on macOS/Linux).
 
 ## Playing with it
 
@@ -69,18 +69,19 @@ In the CurseForge app, make a profile for **26.1** and put the matching jar in i
 
 - **Fabric:** use `laser-obelisk-1.0.0+26.1.jar` and add **Fabric API**.
 - **NeoForge:** use `laser-obelisk-neoforge-1.0.0+26.1.jar`. It needs Minecraft 26.1.2 with NeoForge 26.1.2.130 or newer, and no other mods.
+- **Forge:** use `laser-obelisk-forge-1.0.0+26.1.jar`. It needs Minecraft 26.1.2 with Forge 64 (build 64.1.8 or newer) and no other mods.
 
 ## Publishing on CurseForge
 
 1. Use `icon.png` from `common/src/main/resources/assets/laser_obelisk/` as the project logo.
-2. Upload each jar as its own file with the game version **26.1**. Set the mod loader to **Fabric** for one, with **Fabric API** as a *required* dependency, and to **NeoForge** for the other, with no dependencies and only the game version **26.1.2**.
+2. Upload each jar as its own file with the game version **26.1**. Set the mod loader to **Fabric** for one, with **Fabric API** as a *required* dependency, and to **NeoForge** for the other, with no dependencies and only the game version **26.1.2**. Upload the Forge jar the same way with the mod loader set to **Forge**, with no dependencies and only the game version **26.1.2**.
 3. Say that the mod is needed on both the **client and server**. Players joining a server also need it for the model and textures.
 4. Fill in the description (you can reuse the top of this README) and set the license to MIT, which this project ships with.
 
 ## Project layout
 
 ```
-common/src/main/java/com/zacmods/laserobelisk/   shared by both mod loaders
+common/src/main/java/com/zacmods/laserobelisk/   shared by all mod loaders
   LaserObelisk.java             setup, called by each loader's entrypoint
   Registrar.java                what each loader provides to register things
   ObeliskConfig.java            config file
@@ -92,6 +93,7 @@ common/src/main/resources/
   data/laser_obelisk/           recipe, loot table, damage type
 fabric/                         Fabric entrypoint, fabric.mod.json and build
 neoforge/                       NeoForge entrypoint, neoforge.mods.toml and build
+forge/                          Forge entrypoint, mods.toml and build
 ```
 
 ---

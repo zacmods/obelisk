@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[${forge_major},)"
+license="MIT"
+
+[[mods]]
+modId="laser_obelisk"
+version="${version}"
+displayName="Laser Obelisk"
+authors="ZacMods"
+logoFile="laser_obelisk_icon.png"
+description='''
+A two-block-tall laser obelisk that charges up and vaporizes hostile mobs that come within range, keeping a clear perimeter around your base or build site.
+'''
+
+[[dependencies.laser_obelisk]]
+modId="forge"
+mandatory=true
+versionRange="[${forge_major},)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.laser_obelisk]]
+modId="minecraft"
+mandatory=true
+versionRange="${minecraft_range}"
+ordering="NONE"
+side="BOTH"

@@ -1,6 +1,6 @@
-# Builds the Java mod (Fabric and NeoForge) and the Bedrock add-on on every push (or manually from the Actions tab).
+# Builds the Java mod (Fabric, NeoForge and Forge) and the Bedrock add-on on every push (or manually from the Actions tab).
 # The finished files are attached to the run as the "laser-obelisk-jar" (Fabric),
-# "laser-obelisk-neoforge-jar" and Bedrock add-on artifacts.
+# "laser-obelisk-neoforge-jar", "laser-obelisk-forge-jar" and Bedrock add-on artifacts.
 
 name: build
 on: [push, pull_request, workflow_dispatch]
@@ -36,6 +36,13 @@ jobs:
           path: |
             neoforge/build/libs/*.jar
             !neoforge/build/libs/*-sources.jar
+      - name: capture Forge build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: laser-obelisk-forge-jar
+          path: |
+            forge/build/libs/*.jar
+            !forge/build/libs/*-sources.jar
 
   bedrock:
     runs-on: ubuntu-24.04
