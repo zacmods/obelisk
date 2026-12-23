@@ -13,6 +13,11 @@ pluginManagement {
 	}
 }
 
+plugins {
+	// Forge's run tasks start the game with a launcher on its own Java version; this lets Gradle download it.
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
 rootProject.name = 'laser-obelisk'
 
 // common/ holds the shared code; it is not a project of its own.
