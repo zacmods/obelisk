@@ -74,9 +74,9 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
           DISPLAY: ':99'
-          # GitHub's machines have no graphics card. NeoForge can't open an OpenGL window there, so allow software
-          # Vulkan, as NeoForge's own client test does. Only this test needs it.
-          JAVA_TOOL_OPTIONS: ${{ matrix.loader == 'neoforge' && '-Drenderpearl.vulkan.allowcpudevice=true' || '' }}
+          # GitHub's machines have no graphics card. NeoForge and Forge can't open an OpenGL window there, so allow
+          # software Vulkan, as NeoForge's own client test does. Only this test needs it.
+          JAVA_TOOL_OPTIONS: ${{ matrix.loader != 'fabric' && '-Drenderpearl.vulkan.allowcpudevice=true' || '' }}
         run: |
           chmod +x gradlew
           ./gradlew :${{ matrix.loader }}:classes --console=plain -q
