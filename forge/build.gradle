@@ -1,0 +1,80 @@
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version "${forgegradle_version}"
+}
+
+version = rootProject.version
+group = rootProject.group
+
+base {
+	archivesName = 'laser-obelisk-forge'
+}
+
+java {
+	withSourcesJar()
+	toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+// The shared code and assets are compiled straight into this jar.
+sourceSets.main {
+	java.srcDir rootProject.file('common/src/main/java')
+	resources.srcDir rootProject.file('common/src/main/resources')
+}
+
+minecraft {
+	runs {
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+		}
+
+		register('client')
+
+		register('server') {
+			args '--nogui'
+		}
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${project.forge_minecraft_version}-${project.forge_version}")
+}
+
+processResources {
+	def props = [
+		version: project.version,
+		// The mod works with any build of this Forge major version, and newer ones.
+		forge_major: project.forge_version.tokenize('.')[0],
+		minecraft_range: project.forge_minecraft_range
+	]
+	inputs.properties props
+
+	filesMatching("META-INF/mods.toml") {
+		expand props
+	}
+
+	// Forge looks for the mod list logo in the root of the jar.
+	from(rootProject.file('common/src/main/resources/assets/laser_obelisk/icon.png')) {
+		rename { 'laser_obelisk_icon.png' }
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+jar {
+	def projectName = rootProject.name
+	inputs.property "projectName", projectName
+
+	from(rootProject.file('LICENSE')) {
+		rename { "${it}_$projectName" }
+	}
+}
