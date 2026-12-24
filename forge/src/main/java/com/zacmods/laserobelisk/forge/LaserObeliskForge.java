@@ -30,7 +30,7 @@ import com.zacmods.laserobelisk.block.ModBlocks;
 public final class LaserObeliskForge {
 	public LaserObeliskForge(FMLJavaModLoadingContext context) {
 		LaserObelisk.init(FMLPaths.CONFIGDIR.get(), new ForgeRegistrar(context.getModBusGroup()));
-		BuildCreativeModeTabContentsEvent.BUS.addListener(LaserObeliskForge::addToCreativeTabs);
+		BuildCreativeModeTabContentsEvent.getBus(context.getModBusGroup()).addListener(LaserObeliskForge::addToCreativeTabs);
 	}
 
 	private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
