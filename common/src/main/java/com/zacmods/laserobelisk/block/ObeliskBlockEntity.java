@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import org.joml.Vector3f;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -36,9 +38,9 @@ import com.zacmods.laserobelisk.ObeliskConfig;
  */
 public class ObeliskBlockEntity extends BlockEntity {
 	/** Outer beam colour: hot red. */
-	private static final DustParticleOptions BEAM_OUTER = new DustParticleOptions(0xFF2A14, 1.4f);
+	private static final DustParticleOptions BEAM_OUTER = new DustParticleOptions(new Vector3f(1.0f, 0.165f, 0.078f), 1.4f);
 	/** Inner beam colour: nearly white, so the beam reads as a laser rather than a red smear. */
-	private static final DustParticleOptions BEAM_CORE = new DustParticleOptions(0xFFE6D2, 0.7f);
+	private static final DustParticleOptions BEAM_CORE = new DustParticleOptions(new Vector3f(1.0f, 0.902f, 0.824f), 0.7f);
 	private static final double BEAM_STEP = 0.25;
 
 	private LivingEntity target;
@@ -189,7 +191,7 @@ public class ObeliskBlockEntity extends BlockEntity {
 		level.sendParticles(ParticleTypes.LARGE_SMOKE, hitPoint.x, hitPoint.y, hitPoint.z, 8, 0.25, 0.3, 0.25, 0.02);
 		level.sendParticles(ParticleTypes.ELECTRIC_SPARK, hitPoint.x, hitPoint.y, hitPoint.z, 12, 0.3, 0.3, 0.3, 0.3);
 
-		victim.hurtServer(level, ModDamageTypes.laser(level), config.damage);
+		victim.hurt(ModDamageTypes.laser(level), config.damage);
 
 		target = null;
 		chargeTicksLeft = 0;

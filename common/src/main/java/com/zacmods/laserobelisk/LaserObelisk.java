@@ -5,7 +5,7 @@ import java.nio.file.Path;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import com.zacmods.laserobelisk.block.ModBlockEntities;
 import com.zacmods.laserobelisk.block.ModBlocks;
@@ -29,7 +29,7 @@ public final class LaserObelisk {
 		LOGGER.info("Laser Obelisk charged and ready (range {} blocks).", ObeliskConfig.get().range);
 	}
 
-	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	public static ResourceLocation id(String path) {
+		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
 	}
 }
