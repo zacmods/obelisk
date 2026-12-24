@@ -82,14 +82,13 @@ jar {
 }
 
 // Forge before 1.20.6 runs the game with SRG names: the jar players use is renamed to them.
+// The jar in Mojang's names keeps the "-unobfuscated" suffix; the renamed one is the one to use.
 tasks.named('jar', Jar) {
 	archiveClassifier = 'unobfuscated'
-	destinationDirectory = layout.buildDirectory.dir('devlibs')
 }
 renamer.mappings.from minecraft.dependency.toSrgFile
 renamer.classes(tasks.named('jar', Jar)) {
 	archiveClassifier = ''
-	destinationDirectory = layout.buildDirectory.dir('libs')
 }
 tasks.named('assemble') {
 	dependsOn 'renameJar'
