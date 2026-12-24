@@ -55,7 +55,7 @@ The mod has to be compiled once to produce the `.jar` file. There are two ways.
 
 ### Option B: build on your computer
 
-1. Install **Java 25** and **Java 21** (JDKs), for example from the Microsoft Build of OpenJDK or Eclipse Temurin. The build runs on Java 25; Minecraft 1.21.10 uses Java 21.
+1. Install **Java 25** and **Java 21** (JDKs), for example from the Microsoft Build of OpenJDK or Eclipse Temurin. The build runs on Java 25; Minecraft 1.21.10 uses Java 21. Forge's build tools also need **Java 8**.
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - macOS/Linux: `./gradlew build`
