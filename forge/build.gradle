@@ -51,7 +51,7 @@ processResources {
 	def props = [
 		version: project.version,
 		// The mod works with any build of this Forge major version, and newer ones.
-		forge_major: project.forge_version.tokenize('.')[0],
+		forge_major: project.findProperty('forge_min_major') ?: project.forge_version.tokenize('.')[0],
 		minecraft_range: project.forge_minecraft_range
 	]
 	inputs.properties props

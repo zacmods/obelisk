@@ -36,7 +36,7 @@ neoForge {
 }
 
 processResources {
-	def props = [version: project.version, neo_version: project.neo_version]
+	def props = [version: project.version, neo_version: project.neo_version, neo_version_range: project.findProperty('neo_version_range') ?: "[${project.neo_version},)"]
 	inputs.properties props
 
 	filesMatching("META-INF/neoforge.mods.toml") {

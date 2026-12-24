@@ -63,3 +63,59 @@ jobs:
           if grep -E '/(ERROR|WARN)\]' server.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing"; then echo "The game reported a problem with ${MOD_ID}"; exit 1; fi
           [ "$OBELISK" = 0 ] || { echo "The obelisk did not behave as expected"; exit 1; }
           echo "The release jar works on a real ${{ matrix.loader }} server"
+
+  server-1-21-9:
+    # The 1.21.10 jars also declare 1.21.9; this runs the same jars on a 1.21.9 server.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: [fabric, neoforge, forge]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Java 8 for Forge's build tools
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          # The last one listed is the default and runs Gradle; the server runs on the game's own Java version.
+          java-version: |
+            21
+            25
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the jar
+        run: |
+          chmod +x gradlew
+          ./gradlew :${{ matrix.loader }}:build --console=plain -q
+      - name: Install a 1.21.9 server
+        env:
+          TEST_MINECRAFT: 1.21.9
+          TEST_FABRIC_API: 0.134.1+1.21.9
+          TEST_NEOFORGE: 21.9.16-beta
+          TEST_FORGE: 59.0.5
+        run: python3 .github/install_server.py ${{ matrix.loader }} server "$JAVA_HOME_21_X64/bin/java"
+      - name: Start the server and test the obelisk
+        run: |
+          (timeout -k 30 600 server/start.sh > server.log 2>&1; echo "JAR-TEST EXIT $?" >> server.log) &
+          for i in $(seq 1 280); do
+            grep -qE 'Done \([0-9.]+s\)|JAR-TEST EXIT' server.log && break
+            sleep 2
+          done
+          sleep 5
+          OBELISK=0
+          if grep -qE 'Done \([0-9.]+s\)' server.log; then python3 .github/obelisk_test.py || OBELISK=$?; fi
+          pkill -f 'fabric-server.jar|unix_args.txt|shim.jar' || true
+          sleep 3
+          echo "---- errors and warnings ----"
+          grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' server.log | grep -vE 'Could not find a valid server icon|You are running in offline mode' | head -80 || true
+          echo "---- checks ----"
+          grep -qE 'Done \([0-9.]+s\)' server.log || { echo "Server never finished starting"; tail -80 server.log; exit 1; }
+          # A jar in the wrong names fails with these errors on Minecraft's or the mod's own classes. (Netty logs a harmless
+          # NoClassDefFoundError on Linux when it looks for a macOS-only feature, so that one alone doesn't count.)
+          if grep -qE 'NoSuchMethodError|NoSuchFieldError|AbstractMethodError|NoClassDefFoundError: (net/minecraft|com/zacmods)|Minecraft Crash Report' server.log; then echo "The jar doesn't match the game's names, or the server crashed"; exit 1; fi
+          if grep -E '/(ERROR|WARN)\]' server.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing"; then echo "The game reported a problem with ${MOD_ID}"; exit 1; fi
+          [ "$OBELISK" = 0 ] || { echo "The obelisk did not behave as expected"; exit 1; }
+          echo "The release jar works on a real 1.21.9 ${{ matrix.loader }} server"

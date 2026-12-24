@@ -20,6 +20,14 @@ with open("gradle.properties", encoding="utf-8") as f:
             key, value = line.split("=", 1)
             props[key.strip()] = value.strip()
 
+# TEST_* environment variables install a server for another Minecraft version than the jar was built
+# against, to check that one jar covers several versions.
+for key, env in [("minecraft_version", "TEST_MINECRAFT"), ("forge_minecraft_version", "TEST_MINECRAFT"),
+                 ("fabric_api_version", "TEST_FABRIC_API"), ("neo_version", "TEST_NEOFORGE"),
+                 ("forge_version", "TEST_FORGE")]:
+    if os.environ.get(env):
+        props[key] = os.environ[env]
+
 os.makedirs(os.path.join(target, "mods"), exist_ok=True)
 
 
