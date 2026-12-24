@@ -1,6 +1,5 @@
 package com.zacmods.laserobelisk.forge;
 
-import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
@@ -15,7 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLPaths;
@@ -28,9 +27,10 @@ import com.zacmods.laserobelisk.block.ModBlocks;
 /** Starts the mod on Forge. */
 @Mod(LaserObelisk.MOD_ID)
 public final class LaserObeliskForge {
-	public LaserObeliskForge(FMLJavaModLoadingContext context) {
-		LaserObelisk.init(FMLPaths.CONFIGDIR.get(), new ForgeRegistrar(context.getModBusGroup()));
-		BuildCreativeModeTabContentsEvent.BUS.addListener(LaserObeliskForge::addToCreativeTabs);
+	public LaserObeliskForge() {
+		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+		LaserObelisk.init(FMLPaths.CONFIGDIR.get(), new ForgeRegistrar(modBus));
+		modBus.addListener(LaserObeliskForge::addToCreativeTabs);
 	}
 
 	private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
@@ -45,7 +45,7 @@ public final class LaserObeliskForge {
 		private final DeferredRegister<Item> items = DeferredRegister.create(Registries.ITEM, LaserObelisk.MOD_ID);
 		private final DeferredRegister<BlockEntityType<?>> blockEntities = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, LaserObelisk.MOD_ID);
 
-		private ForgeRegistrar(BusGroup modBus) {
+		private ForgeRegistrar(IEventBus modBus) {
 			sounds.register(modBus);
 			blocks.register(modBus);
 			items.register(modBus);
@@ -70,8 +70,7 @@ public final class LaserObeliskForge {
 		@Override
 		public <T extends BlockEntity> Supplier<BlockEntityType<T>> blockEntity(String name,
 				BiFunction<BlockPos, BlockState, T> factory, Supplier<Block> block) {
-			// Forge opens up the constructor that takes a set of blocks.
-			return blockEntities.register(name, () -> new BlockEntityType<T>(factory::apply, Set.of(block.get())));
+			return blockEntities.register(name, () -> BlockEntityType.Builder.<T>of(factory::apply, block.get()).build(null));
 		}
 	}
 }

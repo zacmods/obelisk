@@ -16,10 +16,6 @@ public final class ModDamageTypes {
 	}
 
 	public static DamageSource laser(Level level) {
-		return new DamageSource(
-				level.registryAccess()
-						.lookupOrThrow(Registries.DAMAGE_TYPE)
-						.get(LASER.identifier())
-						.orElseThrow());
+		return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(LASER));
 	}
 }
