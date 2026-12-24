@@ -56,7 +56,9 @@ jobs:
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' server.log | grep -vE 'Could not find a valid server icon|You are running in offline mode' | head -80 || true
           echo "---- checks ----"
           grep -qE 'Done \([0-9.]+s\)' server.log || { echo "Server never finished starting"; tail -80 server.log; exit 1; }
-          if grep -qE 'NoSuchMethodError|NoSuchFieldError|NoClassDefFoundError|AbstractMethodError|Minecraft Crash Report' server.log; then echo "The jar doesn't match the game's names, or the server crashed"; exit 1; fi
+          # A jar in the wrong names fails with these errors on Minecraft's or the mod's own classes. (Netty logs a harmless
+          # NoClassDefFoundError on Linux when it looks for a macOS-only feature, so that one alone doesn't count.)
+          if grep -qE 'NoSuchMethodError|NoSuchFieldError|AbstractMethodError|NoClassDefFoundError: (net/minecraft|com/zacmods)|Minecraft Crash Report' server.log; then echo "The jar doesn't match the game's names, or the server crashed"; exit 1; fi
           if grep -E '/(ERROR|WARN)\]' server.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing"; then echo "The game reported a problem with ${MOD_ID}"; exit 1; fi
           [ "$OBELISK" = 0 ] || { echo "The obelisk did not behave as expected"; exit 1; }
           echo "The release jar works on a real ${{ matrix.loader }} server"
