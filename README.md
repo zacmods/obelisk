@@ -55,7 +55,7 @@ The mod has to be compiled once to produce the `.jar` file. There are two ways.
 
 ### Option B: build on your computer
 
-1. Install **Java 25** (JDK), for example the Microsoft Build of OpenJDK 25 or Eclipse Temurin 25. The build runs on it and downloads Java 17, which Minecraft 1.20.2 uses, by itself.
+1. Install **Java 25** and **Java 17** (JDKs), for example from the Microsoft Build of OpenJDK or Eclipse Temurin. The build runs on Java 25; Minecraft 1.20.2 uses Java 17. NeoForge's 1.20.2 build tools also need **Java 21**.
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - macOS/Linux: `./gradlew build`

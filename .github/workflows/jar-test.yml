@@ -28,12 +28,9 @@ jobs:
           # The last one listed is the default and runs Gradle; the server runs on the game's own Java version.
           java-version: |
             17
+            21
             25
       - uses: gradle/actions/setup-gradle@v4
-      - name: Download Gradle plugins (retried if the plugin portal refuses)
-        run: |
-          chmod +x gradlew
-          for i in 1 2 3 4 5; do ./gradlew help --console=plain -q && break; echo "Retrying in 30 seconds"; sleep 30; done
       - name: Build the jar
         run: |
           chmod +x gradlew
