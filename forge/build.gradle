@@ -1,6 +1,8 @@
 plugins {
 	id 'java'
 	id 'net.minecraftforge.gradle' version "${forgegradle_version}"
+	// Required on all versions which use SRG names at runtime (Forge's words).
+	id 'net.minecraftforge.renamer' version '1.1.8+'
 }
 
 version = rootProject.version
@@ -77,4 +79,18 @@ jar {
 	from(rootProject.file('LICENSE')) {
 		rename { "${it}_$projectName" }
 	}
+}
+
+// Forge before 1.20.6 runs the game with SRG names: the jar players use is renamed to them.
+tasks.named('jar', Jar) {
+	archiveClassifier = 'unobfuscated'
+	destinationDirectory = layout.buildDirectory.dir('devlibs')
+}
+renamer.mappings.from minecraft.dependency.toSrgFile
+renamer.classes(tasks.named('jar', Jar)) {
+	archiveClassifier = ''
+	destinationDirectory = layout.buildDirectory.dir('libs')
+}
+tasks.named('assemble') {
+	dependsOn 'renameJar'
 }
