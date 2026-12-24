@@ -29,13 +29,6 @@ jobs:
           path: |
             fabric/build/libs/*.jar
             !fabric/build/libs/*-sources.jar
-      - name: capture NeoForge build artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: laser-obelisk-neoforge-jar
-          path: |
-            neoforge/build/libs/*.jar
-            !neoforge/build/libs/*-sources.jar
       - name: capture Forge build artifacts
         uses: actions/upload-artifact@v7
         with:
