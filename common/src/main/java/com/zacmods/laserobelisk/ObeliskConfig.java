@@ -70,7 +70,7 @@ public final class ObeliskConfig {
 	}
 
 	private void sanitize() {
-		range = Math.clamp(range, 1.0, 64.0);
+		range = Math.max(1.0, Math.min(64.0, range));
 		damage = Math.max(0.0f, damage);
 		chargeTicks = Math.max(1, chargeTicks);
 		cooldownTicks = Math.max(0, cooldownTicks);

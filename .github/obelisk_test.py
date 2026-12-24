@@ -49,9 +49,9 @@ time.sleep(5)
 summon("minecraft:husk", 14, "near")
 summon("minecraft:cow", 5, "cow")
 summon("minecraft:husk", 50, "far")
-# "strict" skips the neighbour check that would remove a half placed on its own.
-run("setblock 8 201 8 laser_obelisk:laser_obelisk[half=upper] strict")
-run("setblock 8 200 8 laser_obelisk:laser_obelisk[half=lower] strict")
+# Lower half first: placing the upper half then tells the lower half that its partner is there.
+run("setblock 8 200 8 laser_obelisk:laser_obelisk[half=lower]")
+run("setblock 8 201 8 laser_obelisk:laser_obelisk[half=upper]")
 time.sleep(10)
 near, cow, far = alive("near"), alive("cow"), alive("far")
 if near or not cow or not far:
