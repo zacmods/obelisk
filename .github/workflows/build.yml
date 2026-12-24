@@ -20,6 +20,10 @@ jobs:
           distribution: 'microsoft'
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
+      - name: Download Gradle plugins (retried if the plugin portal refuses)
+        run: |
+          chmod +x gradlew
+          for i in 1 2 3 4 5; do ./gradlew help --console=plain -q && break; echo "Retrying in 30 seconds"; sleep 30; done
       - name: build
         run: ./gradlew build
       - name: capture build artifacts
