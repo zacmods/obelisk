@@ -39,7 +39,7 @@ processResources {
 	def props = [version: project.version, neo_version: project.neo_version]
 	inputs.properties props
 
-	filesMatching("META-INF/neoforge.mods.toml") {
+	filesMatching("META-INF/mods.toml") {
 		expand props
 	}
 
@@ -50,13 +50,13 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
 	it.options.encoding = 'UTF-8'
 }
 
 java {
 	withSourcesJar()
-	toolchain.languageVersion = JavaLanguageVersion.of(25)
+	// Compiles for, and runs the game with, the Java version this Minecraft version was made for.
+	toolchain.languageVersion = JavaLanguageVersion.of(17)
 }
 
 jar {
