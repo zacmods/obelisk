@@ -2,23 +2,27 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
+      "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "condition": {
-            "type": "minecraft:match_block",
-            "blocks": "laser_obelisk:laser_obelisk",
-            "state": {
-              "half": "lower"
+          "name": "laser_obelisk:laser_obelisk",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "laser_obelisk:laser_obelisk",
+              "properties": {
+                "half": "lower"
+              }
             }
-          },
-          "name": "laser_obelisk:laser_obelisk"
+          ]
         }
       ],
-      "rolls": 1
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
     }
   ],
   "random_sequence": "laser_obelisk:blocks/laser_obelisk"

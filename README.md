@@ -1,4 +1,4 @@
-# Laser Obelisk (Fabric, NeoForge and Forge, Minecraft 26.1)
+# Laser Obelisk (Fabric, NeoForge and Forge, Minecraft 1.21.10)
 
 By **ZacMods**
 
@@ -55,7 +55,7 @@ The mod has to be compiled once to produce the `.jar` file. There are two ways.
 
 ### Option B: build on your computer
 
-1. Install **Java 25** (JDK). For example, the Microsoft Build of OpenJDK 25 or Eclipse Temurin 25.
+1. Install **Java 25** (JDK), for example the Microsoft Build of OpenJDK 25 or Eclipse Temurin 25. The build runs on it and downloads Java 21, which Minecraft 1.21.10 uses, by itself.
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - macOS/Linux: `./gradlew build`
@@ -65,16 +65,16 @@ To try it in a test copy of the game straight from the project, run `gradlew :fa
 
 ## Playing with it
 
-In the CurseForge app, make a profile for **26.1** and put the matching jar in its `mods` folder:
+In the CurseForge app, make a profile for **1.21.10** and put the matching jar in its `mods` folder:
 
-- **Fabric:** use `laser-obelisk-1.0.0+26.1.jar` and add **Fabric API**.
-- **NeoForge:** use `laser-obelisk-neoforge-1.0.0+26.1.jar`. It needs Minecraft 26.1.2 with NeoForge 26.1.2.130 or newer, and no other mods.
-- **Forge:** use `laser-obelisk-forge-1.0.0+26.1.jar`. It needs Minecraft 26.1.2 with Forge 64 (build 64.1.8 or newer) and no other mods.
+- **Fabric:** use `laser-obelisk-1.0.0+1.21.10.jar` and add **Fabric API**. It works on Minecraft 1.21.9 and 1.21.10.
+- **NeoForge:** use `laser-obelisk-neoforge-1.0.0+1.21.10.jar`. It needs Minecraft 1.21.10 with NeoForge 21.10.64 or newer, and no other mods.
+- **Forge:** use `laser-obelisk-forge-1.0.0+1.21.10.jar`. It needs Minecraft 1.21.10 with Forge 60 (build 60.1.18 or newer) and no other mods.
 
 ## Publishing on CurseForge
 
 1. Use `icon.png` from `common/src/main/resources/assets/laser_obelisk/` as the project logo.
-2. Upload each jar as its own file with the game version **26.1**. Set the mod loader to **Fabric** for one, with **Fabric API** as a *required* dependency, and to **NeoForge** for the other, with no dependencies and only the game version **26.1.2**. Upload the Forge jar the same way with the mod loader set to **Forge**, with no dependencies and only the game version **26.1.2**.
+2. Upload each jar as its own file. Set the mod loader to **Fabric** for the Fabric jar, with **Fabric API** as a *required* dependency and the game versions **1.21.9**, **1.21.10**. Upload the NeoForge jar with the mod loader set to **NeoForge**, no dependencies and only the game version **1.21.10**. Upload the Forge jar with the mod loader set to **Forge**, no dependencies and only the game version **1.21.10**.
 3. Say that the mod is needed on both the **client and server**. Players joining a server also need it for the model and textures.
 4. Fill in the description (you can reuse the top of this README) and set the license to MIT, which this project ships with.
 
