@@ -23,6 +23,7 @@ java {
 
 runs {
 	configureEach {
+		workingDirectory project.file('run')
 		modSource project.sourceSets.main
 	}
 	client {

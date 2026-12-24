@@ -28,6 +28,9 @@ minecraft {
 	runs {
 		configureEach {
 			workingDir = layout.projectDirectory.dir('run')
+			// ForgeGradle 7 doesn't pass Forge 48 the mod's location, so it's given here.
+			def output = project.sourceSets.main.output
+			environment 'MOD_CLASSES', (output.classesDirs.files + [output.resourcesDir]).collect { "laser_obelisk%%${it}" }.join(File.pathSeparator)
 		}
 
 		register('client')
