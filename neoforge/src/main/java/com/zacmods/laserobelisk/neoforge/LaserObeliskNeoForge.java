@@ -68,7 +68,7 @@ public class LaserObeliskNeoForge {
 		@Override
 		public <T extends BlockEntity> Supplier<BlockEntityType<T>> blockEntity(String name,
 				BiFunction<BlockPos, BlockState, T> factory, Supplier<Block> block) {
-			return blockEntities.register(name, () -> new BlockEntityType<T>(factory::apply, block.get()));
+			return blockEntities.register(name, () -> BlockEntityType.Builder.<T>of(factory::apply, block.get()).build(null));
 		}
 	}
 }
