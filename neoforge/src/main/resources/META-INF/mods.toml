@@ -14,14 +14,14 @@ A two-block-tall laser obelisk that charges up and vaporizes hostile mobs that c
 
 [[dependencies.laser_obelisk]]
 modId="neoforge"
-mandatory=true
+type="required"
 versionRange="[${neo_version},)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.laser_obelisk]]
 modId="minecraft"
-mandatory=true
+type="required"
 versionRange="[1.20.4]"
 ordering="NONE"
 side="BOTH"
