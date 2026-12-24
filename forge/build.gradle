@@ -12,7 +12,8 @@ base {
 
 java {
 	withSourcesJar()
-	toolchain.languageVersion = JavaLanguageVersion.of(25)
+	// Compiles for, and runs the game with, the Java version this Minecraft version was made for.
+	toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
 
 // The shared code and assets are compiled straight into this jar.
@@ -66,7 +67,6 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
 	it.options.encoding = 'UTF-8'
 }
 

@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -28,8 +28,8 @@ public class LaserObeliskFabric implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LaserObelisk.init(FabricLoader.getInstance().getConfigDir(), new FabricRegistrar());
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(tab -> tab.accept(ModBlocks.LASER_OBELISK_ITEM.get()));
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(tab -> tab.accept(ModBlocks.LASER_OBELISK_ITEM.get()));
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> entries.accept(ModBlocks.LASER_OBELISK_ITEM.get()));
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> entries.accept(ModBlocks.LASER_OBELISK_ITEM.get()));
 	}
 
 	private static final class FabricRegistrar implements Registrar {
