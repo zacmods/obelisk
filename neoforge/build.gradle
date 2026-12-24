@@ -17,8 +17,8 @@ sourceSets.main {
 
 java {
 	withSourcesJar()
-	// Compiles for, and runs the game with, the Java version this Minecraft version was made for.
-	toolchain.languageVersion = JavaLanguageVersion.of(17)
+	// NeoGradle 7.1's tools need Java 21, so the build runs on it; the jar still targets Java 17 (see below).
+	toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
 
 runs {
@@ -51,6 +51,8 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
+	// Minecraft 1.20.2 runs on Java 17.
+	it.options.release = 17
 	it.options.encoding = 'UTF-8'
 }
 
