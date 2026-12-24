@@ -1,5 +1,5 @@
 plugins {
-	id 'net.neoforged.moddev' version "${moddev_version}"
+	id 'net.neoforged.gradle.userdev' version '7.0.192'
 }
 
 version = rootProject.version
@@ -15,24 +15,25 @@ sourceSets.main {
 	resources.srcDir rootProject.file('common/src/main/resources')
 }
 
-neoForge {
-	version = project.neo_version
+java {
+	withSourcesJar()
+	// Compiles for, and runs the game with, the Java version this Minecraft version was made for.
+	toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
 
-	runs {
-		client {
-			client()
-		}
-		server {
-			server()
-			programArgument '--nogui'
-		}
+runs {
+	configureEach {
+		modSource project.sourceSets.main
 	}
+	client {
+	}
+	server {
+		programArgument '--nogui'
+	}
+}
 
-	mods {
-		"laser_obelisk" {
-			sourceSet sourceSets.main
-		}
-	}
+dependencies {
+	implementation "net.neoforged:neoforge:${project.neo_version}"
 }
 
 processResources {
@@ -51,12 +52,6 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.encoding = 'UTF-8'
-}
-
-java {
-	withSourcesJar()
-	// Compiles for, and runs the game with, the Java version this Minecraft version was made for.
-	toolchain.languageVersion = JavaLanguageVersion.of(17)
 }
 
 jar {
