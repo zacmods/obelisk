@@ -59,7 +59,7 @@ The mod has to be compiled once to produce the `.jar` file. There are two ways.
 2. Open a terminal in this folder and run:
    - Windows: `gradlew.bat build`
    - macOS/Linux: `./gradlew build`
-3. The Fabric jar appears in `fabric/build/libs/` and the Forge jar in `forge/build/libs/`. Use the ones *without* `-sources` in their names.
+3. The Fabric jar appears in `fabric/build/libs/` and the Forge jar in `forge/build/libs/`. Use the ones *without* `-sources` in their names (and, for Forge, *without* `-unobfuscated`).
 
 To try it in a test copy of the game straight from the project, run `gradlew :fabric:runClient` or `gradlew :forge:runClient` (with `./gradlew` on macOS/Linux).
 
