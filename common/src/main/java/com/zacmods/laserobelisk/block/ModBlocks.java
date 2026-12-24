@@ -3,7 +3,7 @@ package com.zacmods.laserobelisk.block;
 import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -19,7 +19,7 @@ import com.zacmods.laserobelisk.LaserObelisk;
 import com.zacmods.laserobelisk.Registrar;
 
 public final class ModBlocks {
-	private static final Identifier OBELISK_ID = LaserObelisk.id("laser_obelisk");
+	private static final ResourceLocation OBELISK_ID = LaserObelisk.id("laser_obelisk");
 	private static final ResourceKey<Block> OBELISK_BLOCK_KEY = ResourceKey.create(Registries.BLOCK, OBELISK_ID);
 	private static final ResourceKey<Item> OBELISK_ITEM_KEY = ResourceKey.create(Registries.ITEM, OBELISK_ID);
 
