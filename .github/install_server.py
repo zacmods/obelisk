@@ -31,7 +31,7 @@ def download(url, path):
 
 
 def built_jar(project):
-    jars = [j for j in glob.glob(f"{project}/build/libs/*.jar") if not j.endswith("-sources.jar")]
+    jars = [j for j in glob.glob(f"{project}/build/libs/*.jar") if not j.endswith(("-sources.jar", "-unobfuscated.jar"))]
     if len(jars) != 1:
         sys.exit(f"Expected one jar in {project}/build/libs, found {jars}")
     return jars[0]
