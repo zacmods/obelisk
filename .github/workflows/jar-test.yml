@@ -1,0 +1,58 @@
+name: Release jar test
+
+# The boot test runs the mod from the development setup. This one checks the jar that players download:
+# it installs a real dedicated server for each mod loader the way a player would, puts the built jar in its
+# mods folder, and has an obelisk shoot a mob (.github/obelisk_test.py). On Minecraft versions where the game
+# uses different names at runtime, this is what shows the jar was remapped or reobfuscated correctly.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  MOD_ID: laser_obelisk
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: [fabric, forge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          # The last one listed is the default and runs Gradle; the server runs on the game's own Java version.
+          java-version: |
+            17
+            25
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the jar
+        run: |
+          chmod +x gradlew
+          ./gradlew :${{ matrix.loader }}:build --console=plain -q
+      - name: Install a server
+        run: python3 .github/install_server.py ${{ matrix.loader }} server "$JAVA_HOME_17_X64/bin/java"
+      - name: Start the server and test the obelisk
+        run: |
+          (timeout -k 30 600 server/start.sh > server.log 2>&1; echo "JAR-TEST EXIT $?" >> server.log) &
+          for i in $(seq 1 280); do
+            grep -qE 'Done \([0-9.]+s\)|JAR-TEST EXIT' server.log && break
+            sleep 2
+          done
+          sleep 5
+          OBELISK=0
+          if grep -qE 'Done \([0-9.]+s\)' server.log; then python3 .github/obelisk_test.py || OBELISK=$?; fi
+          pkill -f 'fabric-server.jar|unix_args.txt|shim.jar' || true
+          sleep 3
+          echo "---- errors and warnings ----"
+          grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' server.log | grep -vE 'Could not find a valid server icon|You are running in offline mode' | head -80 || true
+          echo "---- checks ----"
+          grep -qE 'Done \([0-9.]+s\)' server.log || { echo "Server never finished starting"; tail -80 server.log; exit 1; }
+          if grep -qE 'NoSuchMethodError|NoSuchFieldError|NoClassDefFoundError|AbstractMethodError|Minecraft Crash Report' server.log; then echo "The jar doesn't match the game's names, or the server crashed"; exit 1; fi
+          if grep -E '/(ERROR|WARN)\]' server.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing"; then echo "The game reported a problem with ${MOD_ID}"; exit 1; fi
+          [ "$OBELISK" = 0 ] || { echo "The obelisk did not behave as expected"; exit 1; }
+          echo "The release jar works on a real ${{ matrix.loader }} server"
